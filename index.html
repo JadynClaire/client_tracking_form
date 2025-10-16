@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Service Tracking Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .email-notice {
+            background: #d1ecf1;
+            border: 2px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            margin: 20px 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .form-content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: #667eea;
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group input[type="number"],
+        .form-group input[type="email"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .submit-section {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: -30px -30px 0 -30px;
+            text-align: center;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .quick-entry-toggle {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .quick-entry-toggle label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .quick-entry-toggle input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Client Service Tracking Form</h1>
+            <p>Internal tracking for advocacy work, outcomes, and time management</p>
+        </div>
+        
+        <div class="email-notice">
+            ✉️ Form submissions will be automatically emailed to JadynClaire.Hadley@gmail.com
+        </div>
+        
+        <div class="form-content">
+            <div class="quick-entry-toggle">
+                <label>
+                    <input type="checkbox" id="quickEntryMode">
+                    Quick Entry Mode (for repeat clients - shows essential fields only)
+                </label>
+            </div>
+            
+            <form id="trackingForm" action="https://formsubmit.co/JadynClaire.Hadley@gmail.com" method="POST">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="New Client Service Tracking Entry">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                
+                <!-- Section 1: Client Snapshot -->
+                <div class="section">
+                    <h2 class="section-title">Client Snapshot</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientId">Client Name/Initials/ID *</label>
+                            <input type="text" id="clientId" name="Client_ID" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactDate">Date of Contact *</label>
+                            <input type="date" id="contactDate" name="Contact_Date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactMethod">Contact Method *</label>
+                            <select id="contactMethod" name="Contact_Method" required>
+                                <option value="">Select method...</option>
+                                <option value="in-person">In-Person</option>
+                                <option value="phone">Phone Call</option>
+                                <option value="text">Text Message</option>
+                                <option value="email">Email</option>
+                                <option value="video">Video Call</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row optional-field">
+                        <div class="form-group">
+                            <label for="ageRange">Age Range (Optional)</label>
+                            <select id="ageRange" name="Age_Range">
+                                <option value="">Select range...</option>
+                                <option value="under-18">Under 18</option>
+                                <option value="18-24">18-24</option>
+                                <option value="25-34">25-34</option>
+                                <option value="35-44">35-44</option>
+                                <option value="45-54">45-54</option>
+                                <option value="55-64">55-64</option>
+                                <option value="65+">65+</option>
+                                <option value="prefer-not">Prefer not to say</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pronouns">Pronouns (Optional)</label>
+                            <input type="text" id="pronouns" name="Pronouns" placeholder="e.g., she/her, they/them">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group optional-field">
+                        <label for="demographicNotes">Relevant Demographic Notes (Optional)</label>
+                        <textarea id="demographicNotes" name="Demographic_Notes" placeholder="Any relevant context for service delivery"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Section 2: Service Types -->
+                <div class="section">
+                    <h2 class="section-title">Service Type(s) Provided</h2>
+                    
+                    <div class="form-group">
+                        <label>Legal Support</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="legal-court" name="Legal_Support" value="Court Filings">
+                                <label for="legal-court">Court Filings</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="legal-doc" name="Legal_Support" value="Document Review">
+                                <label for="legal-doc">Document Review</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="legal-name" name="Legal_Support" value="Name/Gender Marker Change">
+                                <label for="legal-name">Name/Gender Marker Change</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="legal-custody" name="Legal_Support" value="Custody/Family Law">
+                                <label for="legal-custody">Custody/Family Law</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="legal-housing" name="Legal_Support" value="Housing/Tenant Rights">
+                                <label for="legal-housing">Housing/Tenant Rights</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="legal-other" name="Legal_Support" value="Other Legal">
+                                <label for="legal-other">Other Legal</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mental Health/Recovery Support</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mh-referral" name="Mental_Health_Support" value="Referral to Provider">
+                                <label for="mh-referral">Referral to Provider</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mh-crisis" name="Mental_Health_Support" value="Crisis Check-In">
+                                <label for="mh-crisis">Crisis Check-In</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mh-group" name="Mental_Health_Support" value="Group Support">
+                                <label for="mh-group">Group Support</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mh-recovery" name="Mental_Health_Support" value="Recovery Navigation">
+                                <label for="mh-recovery">Recovery Navigation</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Employment/Economic Support</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emp-resume" name="Employment_Support" value="Resume/Application Help">
+                                <label for="emp-resume">Resume/Application Help</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emp-coaching" name="Employment_Support" value="Job Coaching">
+                                <label for="emp-coaching">Job Coaching</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emp-benefits" name="Employment_Support" value="Benefits Application">
+                                <label for="emp-benefits">Benefits Application</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emp-financial" name="Employment_Support" value="Financial Assistance">
+                                <label for="emp-financial">Financial Assistance</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Medical/Healthcare Navigation</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="med-appt" name="Medical_Support" value="Appointment Scheduling">
+                                <label for="med-appt">Appointment Scheduling</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="med-referral" name="Medical_Support" value="Provider Referral">
+                                <label for="med-referral">Provider Referral</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="med-forms" name="Medical_Support" value="Insurance/Medical Forms">
+                                <label for="med-forms">Insurance/Medical Forms</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="med-trans" name="Medical_Support" value="Transgender Healthcare">
+                                <label for="med-trans">Transgender Healthcare</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Education/Skill Support</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="edu-ged" name="Education_Support" value="GED/Education Support">
+                                <label for="edu-ged">GED/Education Support</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="edu-workshop" name="Education_Support" value="Workshop/Training">
+                                <label for="edu-workshop">Workshop/Training</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="edu-tech" name="Education_Support" value="Technology Skills">
+                                <label for="edu-tech">Technology Skills</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="edu-other" name="Education_Support" value="Other Education">
+                                <label for="edu-other">Other Education</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>LGBTQIA+ Specific Support</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lgbtq-guidance" name="LGBTQIA_Support" value="Identity Guidance">
+                                <label for="lgbtq-guidance">Identity Guidance</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lgbtq-resources" name="LGBTQIA_Support" value="Community Resources">
+                                <label for="lgbtq-resources">Community Resources</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lgbtq-safety" name="LGBTQIA_Support" value="Safety Planning">
+                                <label for="lgbtq-safety">Safety Planning</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lgbtq-advocacy" name="LGBTQIA_Support" value="Rights Advocacy">
+                                <label for="lgbtq-advocacy">Rights Advocacy</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 3: Actions Taken -->
+                <div class="section">
+                    <h2 class="section-title">Actions Taken</h2>
+                    
+                    <div class="form-group">
+                        <label for="documentsSubmitted">Documents Drafted/Submitted</label>
+                        <input type="text" id="documentsSubmitted" name="Documents_Submitted" placeholder="e.g., Name change petition, SNAP application">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="callsMade">Calls Made / Agencies Contacted</label>
+                        <textarea id="callsMade" name="Calls_Made" placeholder="List agencies, offices, or organizations contacted"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="formsReferrals">Forms Filled or Referrals Made</label>
+                        <textarea id="formsReferrals" name="Forms_Referrals" placeholder="Describe forms completed or referrals provided"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resourcesShared">Resources Shared</label>
+                        <textarea id="resourcesShared" name="Resources_Shared" placeholder="Links, handouts, contact information provided"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="timeSpent">Time Spent (minutes) *</label>
+                            <input type="number" id="timeSpent" name="Time_Spent_Minutes" min="1" placeholder="e.g., 45" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 4: Client Outcome -->
+                <div class="section">
+                    <h2 class="section-title">Client Outcome</h2>
+                    
+                    <div class="form-group">
+                        <label>Immediate Result *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="result-resolved" name="Immediate_Result" value="Resolved" required>
+                                <label for="result-resolved">Resolved</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="result-progress" name="Immediate_Result" value="In Progress">
+                                <label for="result-progress">In Progress</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="result-pending" name="Immediate_Result" value="Pending">
+                                <label for="result-pending">Pending</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="result-referred" name="Immediate_Result" value="Referred Out">
+                                <label for="result-referred">Referred Out</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="outcomeNotes">Notes on Barriers or Progress</label>
+                        <textarea id="outcomeNotes" name="Outcome_Notes" placeholder="Document what worked, what didn't, and any obstacles encountered"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Follow-Up Needed? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="followup-yes" name="Followup_Needed" value="Yes" required>
+                                <label for="followup-yes">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="followup-no" name="Followup_Needed" value="No">
+                                <label for="followup-no">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="followupDetails" style="display:none;">
+                        <label for="followupDetailsText">Follow-Up Details</label>
+                        <textarea id="followupDetailsText" name="Followup_Details" placeholder="What needs to happen next?"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Section 5: Observations & Trends -->
+                <div class="section optional-field">
+                    <h2 class="section-title">Observations & Trends</h2>
+                    
+                    <div class="form-group">
+                        <label>Is This a Repeated Issue for This Client?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="repeated-yes" name="Repeated_Issue" value="Yes">
+                                <label for="repeated-yes">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="repeated-no" name="Repeated_Issue" value="No">
+                                <label for="repeated-no">No</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="repeated-unknown" name="Repeated_Issue" value="Unknown/First Contact">
+                                <label for="repeated-unknown">Unknown/First Contact</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="barrierType">Type of Barrier</label>
+                        <select id="barrierType" name="Barrier_Type">
+                            <option value="">Select barrier type...</option>
+                            <option value="systemic">Systemic (policy, discrimination)</option>
+                            <option value="procedural">Procedural (complex processes)</option>
+                            <option value="financial">Financial</option>
+                            <option value="knowledge">Knowledge/Information Gap</option>
+                            <option value="access">Access (transportation, technology)</option>
+                            <option value="language">Language/Communication</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="improvementNotes">Notes for Organizational Improvement</label>
+                        <textarea id="improvementNotes" name="Improvement_Notes" placeholder="What patterns are you seeing? What resources or partnerships are needed?"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Section 6: Next Steps -->
+                <div class="section">
+                    <h2 class="section-title">Next Steps / Follow-Up Plan</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="followupPerson">Who Will Follow Up?</label>
+                            <select id="followupPerson" name="Followup_Person">
+                                <option value="">Select person...</option>
+                                <option value="self">Self</option>
+                                <option value="partner">Partner Organization</option>
+                                <option value="volunteer">Volunteer</option>
+                                <option value="client">Client Self-Service</option>
+                                <option value="none">No Follow-Up Needed</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="followupDate">Follow-Up Date</label>
+                            <input type="date" id="followupDate" name="Followup_Date">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nextStepsNotes">Next Steps Notes</label>
+                        <textarea id="nextStepsNotes" name="Next_Steps_Notes" placeholder="Specific actions, deadlines, or attachments needed"></textarea>
+                    </div>
+                </div>
+                
+                <div class="submit-section">
+                    <button type="submit" class="btn">Submit Form (Will Email to You)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Quick Entry Mode Toggle
+        document.getElementById('quickEntryMode').addEventListener('change', function() {
+            const optionalFields = document.querySelectorAll('.optional-field');
+            optionalFields.forEach(field => {
+                field.style.display = this.checked ? 'none' : 'block';
+            });
+        });
+        
+        // Show/hide follow-up details
+        document.querySelectorAll('input[name="Followup_Needed"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const followupDetails = document.getElementById('followupDetails');
+                followupDetails.style.display = this.value === 'Yes' ? 'block' : 'none';
+            });
+        });
+        
+        // Set default date to today
+        document.getElementById('contactDate').valueAsDate = new Date();
+    </script>
+</body>
+</html>
